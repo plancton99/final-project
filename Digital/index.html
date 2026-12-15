@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="author" content="metal-head"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>მინი მაღაზია</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <h1>მინი მაღაზია</h1>
+        <p>პროდუქტები DummyJSON API-დან</p>
+      </div>
+      <div class="user-area">
+        <form id="user-form" class="user-form">
+          <input id="username" type="text" placeholder="თქვენი სახელი"/>
+          <button type="submit">შენახვა</button>
+        </form>
+        <p id="user-message" class="user-message" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="products-section">
+      <div class="filters">
+        <input type="search" id="search" placeholder="ძებნა სახელით..."/>
+        <select id="category-filter">
+          <option value="all">ყველა კატეგორია</option>
+        </select>
+      </div>
+
+      <div id="loader" class="loader" hidden>
+        <div class="spinner"></div>
+        <p>მონაცემები იტვირთება...</p>
+      </div>
+
+      <div id="error" class="error" hidden>
+        <p id="error-message"></p>
+        <button id="retry-btn" type="button">თავიდან ცდა</button>
+      </div>
+
+      <div id="products" class="products"></div>
+      <p id="empty-state" class="empty-state" hidden>პროდუქტი ვერ მოიძებნა.</p>
+    </section>
+
+    <aside class="cart">
+      <div class="cart-header">
+        <h2>კალათა</h2>
+        <span id="cart-count">0</span>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <strong>ჯამი:</strong>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
